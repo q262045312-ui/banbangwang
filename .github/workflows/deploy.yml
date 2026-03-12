@@ -1,0 +1,58 @@
+name: Deploy to Alibaba Cloud
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+    
+    - name: Install dependencies
+      run: |
+        npm ci || npm install
+    
+    - name: Build (if needed)
+      run: |
+        # 如果有构建步骤，取消下面注释
+        # npm run build
+        echo "Static site - no build needed"
+    
+    - name: Deploy to Alibaba Cloud via SSH
+      uses: appleboy/scp-action@master
+      with:
+        host: ${{ secrets.ALIYUN_HOST }}
+        username: ${{ secrets.ALIYUN_USER }}
+        key: ${{ secrets.ALIYUN_SSH_KEY }}
+        port: 22
+        source: "./*"
+        target: "/var/www/banbangwang"
+        strip_components: 0
+        rm: true
+    
+    - name: Restart Nginx
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.ALIYUN_HOST }}
+        username: ${{ secrets.ALIYUN_USER }}
+        key: ${{ secrets.ALIYUN_SSH_KEY }}
+        port: 22
+        script: |
+          sudo nginx -t
+          sudo systemctl reload nginx
+          echo "Deployment completed at $(date)"
+    
+    - name: Notify deployment success
+      run: |
+        echo "✅ Deployed to https://bangban.xin"

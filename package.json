@@ -1,0 +1,8 @@
+{
+  "name": "banbangwang",
+  "version": "1.0.0",
+  "description": "搬帮网 - 短程搬运互助平台",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}
