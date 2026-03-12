@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>搬运帮 - 短程搬运互助平台</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🚚</span>
+                <span class="logo-text">搬运帮</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#tasks">任务大厅</a></li>
+                <li><a href="#post">发布任务</a></li>
+                <li><a href="#about">关于我们</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-outline">登录</button>
+                <button class="btn btn-primary">注册</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区 -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>短程搬运，互帮互助</h1>
+            <p class="hero-subtitle">告别昂贵的搬家公司，找附近的人帮你搬运大件物品</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">12,580+</span>
+                    <span class="stat-label">成功订单</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">8,920+</span>
+                    <span class="stat-label">认证帮手</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">¥50</span>
+                    <span class="stat-label">平均节省</span>
+                </div>
+            </div>
+            <div class="hero-cta">
+                <button class="btn btn-large btn-primary" onclick="showPostModal()">
+                    <span>📦</span> 发布搬运任务
+                </button>
+                <button class="btn btn-large btn-secondary" onclick="scrollToTasks()">
+                    <span>🔍</span> 浏览任务
+                </button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="illustration">
+                <div class="box box-1">📦</div>
+                <div class="box box-2">🛋️</div>
+                <div class="box box-3">📺</div>
+                <div class="person person-1">👷</div>
+                <div class="person person-2">💪</div>
+                <div class="truck">🚚</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 功能特点 -->
+    <section class="features">
+        <div class="container">
+            <h2>为什么选择搬运帮？</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>价格实惠</h3>
+                    <p>比传统搬家公司便宜 50% 以上，价格透明无隐藏费用</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>快速响应</h3>
+                    <p>附近帮手平均 15 分钟内响应，紧急搬运不用等</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>安全有保障</h3>
+                    <p>实名认证 + 评价体系 + 保险保障，搬运更放心</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📍</div>
+                    <h3>就近匹配</h3>
+                    <p>智能匹配附近帮手，短程搬运更高效</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 任务大厅 -->
+    <section id="tasks" class="tasks-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>任务大厅</h2>
+                <div class="filter-tabs">
+                    <button class="tab active" data-filter="all">全部</button>
+                    <button class="tab" data-filter="urgent">紧急</button>
+                    <button class="tab" data-filter="nearby">附近</button>
+                    <button class="tab" data-filter="high-pay">高价</button>
+                </div>
+            </div>
+            
+            <div class="tasks-grid" id="tasksGrid">
+                <!-- 任务卡片将通过 JS 动态生成 -->
+            </div>
+            
+            <div class="load-more">
+                <button class="btn btn-outline">加载更多</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 发布任务 -->
+    <section id="post" class="post-section">
+        <div class="container">
+            <div class="post-card">
+                <h2>发布搬运任务</h2>
+                <p class="post-subtitle">填写以下信息，快速找到帮手</p>
+                
+                <form id="postForm" class="post-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>物品类型</label>
+                            <select class="form-control" required>
+                                <option value="">请选择</option>
+                                <option value="furniture">家具（沙发、床、衣柜等）</option>
+                                <option value="appliance">家电（冰箱、洗衣机、电视等）</option>
+                                <option value="boxes">箱装物品</option>
+                                <option value="other">其他</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>预估重量/体积</label>
+                            <input type="text" class="form-control" placeholder="如：约50kg，或2个箱子">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>取货地址</label>
+                            <input type="text" class="form-control" placeholder="输入取货地址" required>
+                        </div>
+                        <div class="form-group">
+                            <label>送货地址</label>
+                            <input type="text" class="form-control" placeholder="输入送货地址" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>期望时间</label>
+                            <input type="datetime-local" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>悬赏金额 (¥)</label>
+                            <input type="number" class="form-control" placeholder="建议 30-200 元" min="10" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>详细描述</label>
+                        <textarea class="form-control" rows="3" placeholder="描述物品详情、楼层、电梯情况等"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>上传照片（可选）</label>
+                        <div class="upload-area">
+                            <span>📷</span>
+                            <p>点击或拖拽上传物品照片</p>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block btn-large">
+                        发布任务
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <h2>关于搬运帮</h2>
+                <p>搬运帮是一个基于互助经济的短程搬运平台。我们连接需要搬运服务的人和愿意提供帮助的附近居民，让搬运变得更便宜、更高效、更有人情味。</p>
+                <p>无论是搬家时的大件家具，还是网购的大型家电，都可以通过搬运帮找到靠谱的帮手。</p>
+                
+                <div class="about-features">
+                    <div class="about-item">
+                        <span class="check">✓</span>
+                        <span>实名认证，安全可靠</span>
+                    </div>
+                    <div class="about-item">
+                        <span class="check">✓</span>
+                        <span>价格透明，无中间商</span>
+                    </div>
+                    <div class="about-item">
+                        <span class="check">✓</span>
+                        <span>评价体系，优胜劣汰</span>
+                    </div>
+                    <div class="about-item">
+                        <span class="check">✓</span>
+                        <span>保险保障，搬运无忧</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">🚚</span>
+                    <span class="logo-text">搬运帮</span>
+                    <p>短程搬运，互帮互助</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>平台</h4>
+                        <a href="#">发布任务</a>
+                        <a href="#">成为帮手</a>
+                        <a href="#">价格估算</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>支持</h4>
+                        <a href="#">帮助中心</a>
+                        <a href="#">安全指南</a>
+                        <a href="#">联系客服</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>关于</h4>
+                        <a href="#">关于我们</a>
+                        <a href="#">用户协议</a>
+                        <a href="#">隐私政策</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 搬运帮. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
